@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<!-- iPhone Perfect -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#8b0000">
+
+<title>For Kimaya ❤️</title>
+
+<style>
+* { -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at top, #ff5a5a, #6b0000);
+  color: #fff;
+  text-align: center;
+}
+
+.container {
+  max-width: 520px;
+  margin: auto;
+  padding: 30px 18px;
+}
+
+.card {
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(16px);
+  border-radius: 24px;
+  padding: 26px;
+  margin-top: 25px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+}
+
+input {
+  width: 85%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  font-size: 16px;
+  text-align: center;
+  margin-top: 12px;
+}
+
+button {
+  margin-top: 18px;
+  padding: 14px 28px;
+  border-radius: 30px;
+  border: none;
+  background: #ffd6d6;
+  color: #7a0000;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.hidden { display: none; }
+
+.heart {
+  font-size: 52px;
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: pink;
+  top: -10px;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>For Kimaya ❤️</h1>
+<p>Only us will understand this.</p>
+
+<button onclick="start()">Begin</button>
+
+<!-- PASSWORD -->
+<div class="card hidden" id="lock" data-password="KISSI">
+  <h2>🔐 Just Us</h2>
+  <p>That one word we say the most 😘</p>
+  <input id="pass">
+  <button onclick="unlock()">Unlock</button>
+</div>
+
+<!-- PUZZLE 1 -->
+<div class="card hidden" id="p1" data-answer="10/10/2025">
+  <h2>🧩 Our Day</h2>
+  <p>The day we officially became *us* 🥰 (dd/mm/yyyy)</p>
+  <input id="a1">
+  <button onclick="next1()">Next</button>
+</div>
+
+<!-- PUZZLE 2 -->
+<div class="card hidden" id="p2" data-answer="cute puppy">
+  <h2>❤️ My Favourite Nickname</h2>
+  <p>What do I love calling you the most? 😍</p>
+  <input id="a2">
+  <button onclick="next2()">Next</button>
+</div>
+
+<!-- PUZZLE 3 -->
+<div class="card hidden" id="p3" data-answer="maitra">
+  <h2>😤 One Enemy</h2>
+  <p>The one person we both dislike the most 💀</p>
+  <input id="a3">
+  <button onclick="next3()">Continue</button>
+</div>
+
+<!-- FINAL -->
+<div class="card hidden" id="final">
+  <div class="heart">❤️</div>
+  <h2>Kimaya 😍</h2>
+  <p style="text-align:left; line-height:1.7;">
+    Okay so listen 🥰<br><br>
+    If you’re reading this, that means you remembered *our* things.
+    And honestly? That’s all I ever wanted 😘
+    <br><br>
+    10th October 2025 wasn’t just a date,
+    it was the day my life low-key upgraded 😍
+    <br><br>
+    You being my cute puppy 🐶,
+    me calling you KISSI all the time 😘,
+    us hating the same person 💀 —
+    it’s the little things that make *us*, us.
+    <br><br>
+    You make my bad days softer,
+    my good days better,
+    and my heart feel full in a way I can’t explain 🥰
+    <br><br>
+    No matter what,
+    it’s you.
+    Always you.
+    <br><br>
+    Yours forever,<br>
+    <strong>Arin 😘❤️</strong>
+  </p>
+</div>
+
+</div>
+
+<script>
+function start() {
+  lock.classList.remove("hidden");
+}
+
+function unlock() {
+  if (pass.value === lock.dataset.password) {
+    lock.classList.add("hidden");
+    p1.classList.remove("hidden");
+  } else alert("Nope 😜");
+}
+
+function next1() {
+  if (a1.value === p1.dataset.answer) {
+    p1.classList.add("hidden");
+    p2.classList.remove("hidden");
+  } else alert("Think harder baby 😘");
+}
+
+function next2() {
+  if (a2.value.toLowerCase() === p2.dataset.answer) {
+    p2.classList.add("hidden");
+    p3.classList.remove("hidden");
+  } else alert("You know this 😏");
+}
+
+function next3() {
+  if (a3.value.toLowerCase() === p3.dataset.answer) {
+    p3.classList.add("hidden");
+    final.classList.remove("hidden");
+    for (let i = 0; i < 40; i++) {
+      let c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.animationDuration = 2 + Math.random() * 3 + "s";
+      document.body.appendChild(c);
+    }
+  } else alert("HAHA nope 💀");
+}
+</script>
+
+</body>
+</html>
